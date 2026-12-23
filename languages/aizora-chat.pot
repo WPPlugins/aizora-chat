@@ -1,0 +1,156 @@
+# Copyright (C) 2026 Aizora
+# This file is distributed under the same license as the Aizora Chat plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Aizora Chat 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/aizora-chat\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: aizora-chat\n"
+
+#. Plugin Name of the plugin
+#: aizora-chat.php
+msgid "Aizora Chat"
+msgstr ""
+
+#. Description of the plugin
+#: aizora-chat.php
+msgid "Connects your site to your Aizora AI agent and shows its chat widget."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Settings"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Site disconnected: the chat bubble has been removed from your site. No known page cache was found; if you use a CDN, clear its cache too."
+msgstr ""
+
+#. translators: %s: list of cache plugins that were emptied.
+#: aizora-chat.php
+#, php-format
+msgid "Site disconnected: the chat bubble has been removed from your site and the caches have been cleared (%s)."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connecting to Aizora requires your admin to use HTTPS. Turn on HTTPS for your site, then try again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "The connection could not be prepared on this server. Please try again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "This connection request has expired or is not valid. Click “Connect to Aizora” again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connection cancelled. Nothing was changed."
+msgstr ""
+
+#. translators: %s: connected agent name.
+#: aizora-chat.php
+#, php-format
+msgid "Connected to the agent “%s”. The chat bubble now shows on your site. No known page cache was found; if you use a CDN, clear its cache too."
+msgstr ""
+
+#. translators: 1: connected agent name, 2: list of cache plugins that were emptied.
+#: aizora-chat.php
+#, php-format
+msgid "Connected to the agent “%1$s”. The chat bubble now shows on your site and the caches have been cleared (%2$s)."
+msgstr ""
+
+#. translators: %s: HTTP error detail.
+#: aizora-chat.php
+#, php-format
+msgid "Aizora could not be reached: %s"
+msgstr ""
+
+#: aizora-chat.php
+msgid "The connection code has expired. Click “Connect to Aizora” again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "This site is already linked to another Aizora account. Disconnect it from that account, then try again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "The WordPress integration is not included in your Aizora plan."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Too many attempts. Please try again in a few minutes."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Aizora refused the connection. Please try again."
+msgstr ""
+
+#: aizora-chat.php
+msgid "This site was disconnected from the Aizora dashboard."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connected"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Not connected"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Agent shown on this site"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Aizora agent"
+msgstr ""
+
+#: aizora-chat.php
+msgid "The chat widget shows on the public pages of the site, except the WooCommerce checkout and customer account pages."
+msgstr ""
+
+#: aizora-chat.php
+msgid "WooCommerce order tracking: the agent gives the status of an order only when the visitor provides its number and billing email. You can turn it off in the Aizora dashboard."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Open the dashboard"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Change agent"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Disconnect this site? The chat bubble is removed right away and the page caches are cleared."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Disconnect"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connection"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connect your site to Aizora"
+msgstr ""
+
+#: aizora-chat.php
+msgid "You choose the agent to show from your Aizora account. No key to copy: the connection is exchanged securely between your site and Aizora."
+msgstr ""
+
+#: aizora-chat.php
+msgid "Connect to Aizora"
+msgstr ""
+
+#: aizora-chat.php
+msgid "No account yet?"
+msgstr ""
+
+#: aizora-chat.php
+msgid "Create an account"
+msgstr ""
