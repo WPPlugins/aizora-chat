@@ -4,7 +4,7 @@ Tags: chat, ai chatbot, live chat, customer support, woocommerce
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ Aizora privacy policy: https://aizora.cc/en/terms.html#privacy
 
 == Changelog ==
 
+= 1.4.2 =
+* A "Leave a review" link on the Plugins screen and on the Aizora Chat page. No pop-up and no reminder.
+
 = 1.4.1 =
 * The chat bubble shows right after "Connect to Aizora" and "Change agent", and disappears right after a disconnection (from the plugin or from the Aizora dashboard): one purge empties the page caches and the minified or combined CSS and JS of the known cache plugins, and the message names the caches emptied.
 * Source strings in English.
@@ -114,6 +117,9 @@ Aizora privacy policy: https://aizora.cc/en/terms.html#privacy
 * First version.
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Adds a "Leave a review" link on the Plugins screen and on the Aizora Chat page.
 
 = 1.4.1 =
 The chat bubble shows right after connecting and disappears right after disconnecting: page caches and minified CSS/JS are emptied automatically.

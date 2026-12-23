@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Aizora Chat
  * Description:       Connects your site to your Aizora AI agent and shows its chat widget.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Aizora
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'AIZORA_CHAT_VERSION', '1.4.1' );
+define( 'AIZORA_CHAT_VERSION', '1.4.2' );
 define( 'AIZORA_CHAT_FILE', __FILE__ );
 
 if ( ! defined( 'AIZORA_APP_URL' ) ) {
@@ -41,6 +41,8 @@ final class Aizora_Chat {
 	// Admin page: a top-level menu entry (since 1.3.1, was under Réglages).
 	const PAGE_SLUG = 'aizora-chat';
 	const PAGE_HOOK = 'toplevel_page_aizora-chat';
+	// Opens the review form of the WordPress.org directory.
+	const REVIEW_URL = 'https://wordpress.org/support/plugin/aizora-chat/reviews/#new-post';
 	// Aizora "Z" mark, one colour: WordPress repaints it with the admin colour scheme.
 	const MENU_ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjY2LjU0IDgyIDg2IDg2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiPjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNMTUxLjE5LDE1My43M3YtNS42MmMwLS41OC0uNDctMS4wNi0xLjA2LTEuMDZoLTIxLjg2Yy03LjU1LDAtMTEuNzYtOC43MS03LjA4LTE0LjYzbDI4LjY1LTM2LjJjLjU1LS42OS4wNS0xLjcxLS44My0xLjcxaC04LjkyYy0uMzIsMC0uNjEuMTQtLjgyLjM4bC00Ny45LDU4LjE2Yy0uNTcuNjktLjA4LDEuNzMuODIsMS43M2g1Ny45NWMuNTgsMCwxLjA2LS40NywxLjA2LTEuMDZaIi8+PHBhdGggZmlsbD0iYmxhY2siIGQ9Ik02Ny44OSw5NS41N3Y1LjYyYzAsLjU4LjQ3LDEuMDYsMS4wNiwxLjA2aDIxLjg2YzcuNTUsMCwxMS43Niw4LjcxLDcuMDgsMTQuNjNsLTI4LjY1LDM2LjJjLS41NS42OS0uMDUsMS43MS44MywxLjcxaDguOTJjLjMyLDAsLjYxLS4xNC44Mi0uMzhsNDcuOS01OC4xNmMuNTctLjY5LjA4LTEuNzMtLjgyLTEuNzNoLTU3Ljk1Yy0uNTgsMC0xLjA2LjQ3LTEuMDYsMS4wNloiLz48L3N2Zz4=';
 
@@ -79,6 +81,7 @@ final class Aizora_Chat {
 			'plugin_action_links_' . plugin_basename( AIZORA_CHAT_FILE ),
 			array( __CLASS__, 'settings_link' )
 		);
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'review_link' ), 10, 2 );
 	}
 
 	/**
@@ -132,6 +135,20 @@ final class Aizora_Chat {
 	public static function settings_link( $links ) {
 		$url     = self::page_url();
 		$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'aizora-chat' ) . '</a>';
+		return $links;
+	}
+
+	/**
+	 * Add a "Leave a review" link after "View details" on the Plugins list row.
+	 *
+	 * @param array  $links Existing meta links of the row.
+	 * @param string $file  Plugin file of the row.
+	 * @return array
+	 */
+	public static function review_link( $links, $file ) {
+		if ( plugin_basename( AIZORA_CHAT_FILE ) === $file ) {
+			$links[] = '<a href="' . esc_url( self::REVIEW_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Leave a review', 'aizora-chat' ) . '</a>';
+		}
 		return $links;
 	}
 
@@ -508,6 +525,10 @@ final class Aizora_Chat {
 							<button type="submit" name="aizora_disconnect" class="aizora-link-quiet" onclick="return confirm('<?php echo esc_js( __( 'Disconnect this site? The chat bubble is removed right away and the page caches are cleared.', 'aizora-chat' ) ); ?>');"><?php esc_html_e( 'Disconnect', 'aizora-chat' ); ?></button>
 						</form>
 					</div>
+					<p class="aizora-foot">
+						<?php esc_html_e( 'What do you think of Aizora Chat?', 'aizora-chat' ); ?>
+						<a href="<?php echo esc_url( self::REVIEW_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Leave a review', 'aizora-chat' ); ?></a>
+					</p>
 				<?php else : ?>
 					<p class="aizora-eyebrow"><span class="aizora-eyebrow-mark" aria-hidden="true"></span><?php esc_html_e( 'Connection', 'aizora-chat' ); ?></p>
 					<h2 class="aizora-card-title"><?php esc_html_e( 'Connect your site to Aizora', 'aizora-chat' ); ?></h2>
